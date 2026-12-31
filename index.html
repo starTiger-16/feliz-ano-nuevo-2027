@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Año Nuevo 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #17234b 0%, #080d20 65%, #02040c 100%);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.contenido {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.etiqueta {
+    color: #ffe5a0;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    animation: aparecer 2s ease;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 85px);
+    line-height: 1.15;
+    color: #ffdf87;
+    text-shadow: 0 0 15px #ffb700,
+                 0 0 35px #ff8c00;
+    animation: brillo 2s infinite alternate;
+}
+
+.anio {
+    font-size: clamp(65px, 13vw, 130px);
+    font-weight: bold;
+    color: white;
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px #00d9ff,
+                 0 0 50px #008cff;
+    margin: 5px 0 25px;
+}
+
+.separador {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffd76a, transparent);
+    margin-bottom: 25px;
+}
+
+.mensaje {
+    max-width: 650px;
+    min-height: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(17px, 3vw, 23px);
+    line-height: 1.8;
+    color: #f7edda;
+    padding: 10px;
+}
+
+.mensaje span {
+    animation: mensaje 1s ease;
+}
+
+.firma {
+    color: #ffd76a;
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+@keyframes brillo {
+    from { filter: brightness(0.9); }
+    to { filter: brightness(1.5); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mensaje {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fuegos"></canvas>
+
+<main class="contenido">
+
+    <div class="etiqueta">
+        ✨ UNA NUEVA HISTORIA COMIENZA ✨
+    </div>
+
+    <h1>¡FELIZ AÑO NUEVO!</h1>
+
+    <div class="anio">2027</div>
+
+    <div class="separador"></div>
+
+    <div class="mensaje" id="mensaje">
+        <span>Que este nuevo año llegue lleno de alegría y esperanza...</span>
+    </div>
+
+    <div class="firma">
+        🥂 ¡POR UN AÑO EXTRAORDINARIO! 🥂
+    </div>
+
+</main>
+
+<script>
+const mensajes = [
+    "Que este nuevo año llegue lleno de alegría, esperanza y nuevas oportunidades. ✨",
+
+    "Que cada día tengas un motivo para sonreír y una razón para seguir adelante. ❤️",
+
+    "Nunca dejes de luchar por tus sueños. Cada pequeño paso te acerca a grandes cosas. 🌟",
+
+    "Que no te falten salud, amor, tranquilidad y personas que hagan bonita tu vida. 🥂",
+
+    "Que los momentos difíciles se conviertan en aprendizajes y los buenos recuerdos se multipliquen. 💫",
+
+    "Que Dios ilumine tu camino, cuide tus pasos y bendiga cada uno de tus proyectos. 🙏",
+
+    "Te deseo 365 nuevas oportunidades para aprender, crecer, disfrutar y ser feliz. 🎉",
+
+    "Que este año te sorprenda con cosas maravillosas que ni siquiera imaginabas. ✨",
+
+    "Gracias por formar parte de esta vida. ¡Que vengan muchas experiencias bonitas! 🤝",
+
+    "¡Que este 2027 sea el comienzo de una etapa llena de éxitos y bendiciones!"
+];
+
+let indice = 0;
+
+function cambiarMensaje() {
+    const contenedor = document.getElementById("mensaje");
+
+    contenedor.innerHTML = "";
+
+    const texto = document.createElement("span");
+    texto.textContent = mensajes[indice];
+
+    contenedor.appendChild(texto);
+
+    indice = (indice + 1) % mensajes.length;
+}
+
+cambiarMensaje();
+setInterval(cambiarMensaje, 5500);
+
+
+// FUEGOS ARTIFICIALES
+
+const canvas = document.getElementById("fuegos");
+const ctx = canvas.getContext("2d");
+
+let W, H;
+let particulas = [];
+
+function ajustarPantalla() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", ajustarPantalla);
+ajustarPantalla();
+
+const colores = [
+    "#ffd700",
+    "#ff4081",
+    "#00e5ff",
+    "#ffffff",
+    "#a855f7",
+    "#ff7518"
+];
+
+function explosion() {
+    const x = Math.random() * W;
+    const y = Math.random() * H * 0.65;
+    const color = colores[Math.floor(Math.random() * colores.length)];
+
+    const cantidad = 100;
+
+    for (let i = 0; i < cantidad; i++) {
+        const angulo = Math.random() * Math.PI * 2;
+        const velocidad = Math.random() * 5 + 1;
+
+        particulas.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angulo) * velocidad,
+            vy: Math.sin(angulo) * velocidad,
+            alpha: 1,
+            color: color,
+            radio: Math.random() * 2.5 + 1
+        });
+    }
+}
+
+function animar() {
+    ctx.fillStyle = "rgba(2, 4, 12, 0.18)";
+    ctx.fillRect(0, 0, W, H);
+
+    for (let i = particulas.length - 1; i >= 0; i--) {
+        const p = particulas[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.alpha -= 0.009;
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.alpha <= 0) {
+            particulas.splice(i, 1);
+        }
+    }
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animar);
+}
+
+setInterval(explosion, 850);
+
+explosion();
+explosion();
+animar();
+
+</script>
+
+</body>
+</html>
